@@ -93,7 +93,7 @@ graph TD
   end
   remote_git["Remote Git repo (GitHub)"]:::gitBranch
   remote_dvc[("Remote DVC storage<br>(remote server)")]:::dvcBranch
-  dvc_tracked_files-- "store checksum" -->dvc_local_files
+  dvc_tracked_files-- "store checksum of" -->dvc_local_files
   project_files-- "use" -->dvc_local_files
   stage_git-- "> git push" -->remote_git
   remote_git-- "> git pull --rebase" -->project_files & dvc_tracked_files
