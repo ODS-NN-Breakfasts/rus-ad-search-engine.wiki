@@ -35,7 +35,7 @@ This page is to describe operations for project development and maintenance.
 
 Environment is ready for development, and if data files are not modified, you can use regular `git pull`, `git add`, `git commit`, `git push` commands. If data files are changed, you need to reflect this both in DVC and Git as it is [described below](#commit-changes-in-data-files).
 
-## Continue Work with Cloned Repo
+### Continue Work with Cloned Repo
 
 1. Set the repo as current directory in work terminal or, if embedded IDE terminal will be used, open it in the IDE as a new project
 1. Setup virtual environment (may be done automatically by some IDEs)
@@ -46,6 +46,7 @@ Environment is ready for development, and if data files are not modified, you ca
    ```bash
    git pull
    ```
+   1. `git pull --rebase` can be used if you have non-pushed commits for non-conflicting files, to avoid an extra empty commit during auto-merge
 1. Update data files from DVC:
    ```bash
    dvc pull
@@ -54,7 +55,7 @@ Environment is ready for development, and if data files are not modified, you ca
 
 Environment is ready for development, and if data files are not modified, you can use regular `git pull`, `git add`, `git commit`, `git push` commands. If data files are changed, you need to reflect this both in DVC and Git as it is [described below](#commit-changes-in-data-files).
 
-## Commit Changes in Data Files
+### Commit Changes in Data Files
 
 1. (optional) Check if data files were changed and any related actions are needed
    ```bash
@@ -72,4 +73,32 @@ Environment is ready for development, and if data files are not modified, you ca
 1. To let other users access new version of the files, you need to commit the changed `*.dvc` files to Git repo (this can be done together with other corresponding changes in the code)
    ```bash
    git commit -a
+   git push
    ```
+
+## DVC Tracking Scheme
+
+8-min [introductory video on YouTube](https://www.youtube.com/watch?v=QYNgWWearZ4&t=38s) with main concept.
+
+```mermaid
+graph TD
+  classDef gitBranch fill:#a9a9f5
+  classDef dvcBranch fill:#f6cef5
+  subgraph "Local Git repo"
+    stage_git["Local Git stage<br>(.git/ directory)"]:::gitBranch
+    stage_dvc["Local DVC stage<br>(.dvc/ directory)"]:::dvcBranch
+    dvc_tracked_files["DVC tracked files: *.dvc"]:::gitBranch
+    dvc_local_files["Local data files"]:::dvcBranch
+    project_files["Other project files: source code, settings"]:::gitBranch
+  end
+  remote_git["Remote Git repo (GitHub)"]:::gitBranch
+  remote_dvc[("Remote DVC storage<br>(remote server)")]:::dvcBranch
+  dvc_tracked_files-- "store checksum" -->dvc_local_files
+  project_files-- "use" -->dvc_local_files
+  stage_git-- "> git push" -->remote_git
+  remote_git-- "> git pull --rebase" -->project_files & dvc_tracked_files
+  project_files & dvc_tracked_files-- "> git commit" -->stage_git
+  stage_dvc-- "> dvc push" -->remote_dvc
+  remote_dvc-- "> dvc pull" -->dvc_local_files
+  dvc_local_files-- "> dvc commit" -->stage_dvc
+```
