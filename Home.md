@@ -4,7 +4,7 @@ This page is to describe operations for project development and maintenance.
 
 ### Clone Repo Locally and Start Work
 
-1. Note that GitHub requires SSH keys to make commits, so if you don't have any SSH keys for your account, [add them according an instruction](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account)
+1. Note that GitHub requires SSH keys to make commits, so if you don't have any SSH keys for your account, [add them according to the instruction](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account)
 1. Clone the repo by SSH or GitHub CLI, not HTTPS
 1. Set the repo as current directory in work terminal or, if embedded IDE terminal will be used, open it in the IDE as a new project
 1. Ensure that default git credentials are set properly; otherwise commits will be shown from the wrong user, who may not be matched with your account so easily (the user will be added to contributors, and it will be hard to remove it)
@@ -78,7 +78,7 @@ Environment is ready for development, and if data files are not modified, you ca
 
 ## DVC Tracking Scheme
 
-8-min [introductory video on YouTube](https://www.youtube.com/watch?v=QYNgWWearZ4&t=38s) with main concept.
+There is [an introduction video on YouTube](https://www.youtube.com/watch?v=QYNgWWearZ4&t=38s) for ~8 min with DVC main concept.
 
 ```mermaid
 graph TD
