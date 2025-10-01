@@ -80,6 +80,7 @@ Environment is ready for development, and if data files are not modified, you ca
 
 There is [an introduction video on YouTube](https://www.youtube.com/watch?v=QYNgWWearZ4&t=38s) for ~8 min with DVC main concept.
 
+(if diagram below is not rendered [?GitHub lags?], refresh the page or press button with arrows)
 ```mermaid
 graph TD
   classDef gitBranch fill:#a9a9f5
