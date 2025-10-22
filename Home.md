@@ -18,9 +18,9 @@ This page is to describe operations for project development and maintenance.
       git config --local user.name "Name Surname"
       git config --local user.email "name.surname@main-acc-email.com"
       ```
-1. Create and setup virtual environment
+1. Create and setup virtual environment (using Python 3.12 is important, because exactly this version will be used every time when environment is sourced; the used Python version is defined in [Design Doc](../../blob/master/research/DESIGN.md#python))
    ```bash
-   python3 -m venv .venv
+   python3.12 -m venv .venv
    source .venv/bin/activate
    ```
 1. Install Python requirements in virtual environment:
@@ -80,7 +80,7 @@ Environment is ready for development, and if data files are not modified, you ca
 
 There is [an introduction video on YouTube](https://www.youtube.com/watch?v=QYNgWWearZ4&t=38s) for ~8 min with DVC main concept.
 
-(if diagram below is not rendered [?GitHub lags?], refresh the page or press button with arrows)
+(if diagram below is not rendered [?GitHub lags?], refresh the page or press a button with arrows below)
 ```mermaid
 graph TD
   classDef gitBranch fill:#a9a9f5
