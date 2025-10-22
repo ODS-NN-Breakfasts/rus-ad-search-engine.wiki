@@ -18,7 +18,7 @@ This page is to describe operations for project development and maintenance.
       git config --local user.name "Name Surname"
       git config --local user.email "name.surname@main-acc-email.com"
       ```
-1. Create and setup virtual environment (using Python 3.12 is important, because exactly this version will be used every time when environment is sourced; the used Python version is defined in [Design Doc](../../blob/master/research/DESIGN.md#python))
+1. Create and setup virtual environment (using Python 3.12 is important, because exactly this version will be used every time when environment is sourced; the used Python version is defined in [Design Doc](../../blob/main/research/DESIGN.md#python))
    ```bash
    python3.12 -m venv .venv
    source .venv/bin/activate
